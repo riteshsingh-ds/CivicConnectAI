@@ -18,3 +18,4 @@ gatherUsageStats = false
 [client]
 showErrorDetails = false
 toolbarMode = "minimal"
+showSidebarNavigation = false

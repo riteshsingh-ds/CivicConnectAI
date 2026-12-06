@@ -31,9 +31,6 @@ def load_css():
             --text-main: #f1f5f9;
             --text-muted: #94a3b8;
             --border-glass: rgba(148, 163, 184, 0.18);
-            --success: #22c55e;
-            --warning: #f59e0b;
-            --danger: #ef4444;
         }
 
         html, body, [class*="css"] {
@@ -49,23 +46,69 @@ def load_css():
             color: var(--text-main);
         }
 
+        /* Keep top marquee completely clear of Streamlit's top toolbar */
         .block-container {
-            padding-top: 1.25rem;
+            padding-top: 3.75rem !important;
             padding-bottom: 3rem;
             max-width: 1450px;
         }
 
+        /* Hide automatic heading anchor link icons */
+        [data-testid="stHeaderActionElements"] {
+            display: none !important;
+        }
+
         /* --------------------------------
-           SIDEBAR
+           SIDEBAR & PREMIUM GLOWING NAV BOXES
         -------------------------------- */
 
         section[data-testid="stSidebar"] {
-            background: linear-gradient(180deg, #081224 0%, #0d1a33 100%);
-            border-right: 1px solid rgba(34, 211, 238, 0.18);
+            background: linear-gradient(180deg, #071022 0%, #0d1933 100%);
+            border-right: 1px solid rgba(34, 211, 238, 0.22);
         }
 
         section[data-testid="stSidebar"] * {
             color: var(--text-main);
+        }
+
+        /* Sidebar Navigation Box Buttons */
+        section[data-testid="stSidebar"] .stButton > button[kind="secondary"] {
+            width: 100%;
+            justify-content: flex-start !important;
+            text-align: left !important;
+            padding: 0.68rem 1rem !important;
+            border-radius: 12px !important;
+            background: rgba(15, 27, 51, 0.78) !important;
+            border: 1px solid rgba(148, 163, 184, 0.22) !important;
+            color: #e2e8f0 !important;
+            font-weight: 600 !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22) !important;
+            transition: all 0.2s ease !important;
+        }
+
+        section[data-testid="stSidebar"] .stButton > button[kind="secondary"]:hover {
+            transform: translateX(4px) !important;
+            background: rgba(22, 40, 74, 0.92) !important;
+            border-color: rgba(34, 211, 238, 0.65) !important;
+            color: #ffffff !important;
+            box-shadow:
+                0 0 16px rgba(34, 211, 238, 0.25),
+                inset 0 0 10px rgba(168, 85, 247, 0.14) !important;
+        }
+
+        section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
+            width: 100%;
+            justify-content: flex-start !important;
+            text-align: left !important;
+            padding: 0.68rem 1rem !important;
+            border-radius: 12px !important;
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.28), rgba(168, 85, 247, 0.32)) !important;
+            border: 1px solid #22d3ee !important;
+            color: #ffffff !important;
+            font-weight: 700 !important;
+            box-shadow:
+                0 0 18px rgba(34, 211, 238, 0.34),
+                0 0 28px rgba(168, 85, 247, 0.20) !important;
         }
 
         /* --------------------------------
@@ -93,27 +136,28 @@ def load_css():
             white-space: nowrap;
             background: linear-gradient(
                 90deg,
-                rgba(34, 211, 238, 0.14),
-                rgba(168, 85, 247, 0.16),
-                rgba(34, 211, 238, 0.14)
+                rgba(34, 211, 238, 0.15),
+                rgba(168, 85, 247, 0.18),
+                rgba(34, 211, 238, 0.15)
             );
-            border: 1px solid rgba(34, 211, 238, 0.30);
+            border: 1px solid rgba(34, 211, 238, 0.38);
             border-radius: 12px;
-            padding: 10px 0;
+            padding: 11px 0;
             margin-bottom: 18px;
             backdrop-filter: blur(10px);
+            box-shadow: 0 0 16px rgba(34, 211, 238, 0.12);
         }
 
         .marquee-track {
             display: inline-flex;
             width: max-content;
-            animation: marquee-right 26s linear infinite;
+            animation: marquee-right 28s linear infinite;
         }
 
         .marquee-text {
             display: inline-block;
             padding-right: 65px;
-            color: #a5f3fc;
+            color: #e0f2fe;
             font-size: 12px;
             font-weight: 700;
             letter-spacing: 2px;
@@ -198,34 +242,35 @@ def load_css():
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 7px 14px;
+            padding: 7px 15px;
             border-radius: 999px;
             background: linear-gradient(
                 90deg,
-                rgba(34, 211, 238, 0.16),
-                rgba(168, 85, 247, 0.20)
+                rgba(34, 211, 238, 0.18),
+                rgba(168, 85, 247, 0.24)
             );
-            border: 1px solid rgba(34, 211, 238, 0.45);
-            color: #e0f2fe;
+            border: 1px solid rgba(34, 211, 238, 0.55);
+            color: #f0f9ff;
             font-size: 12px;
             font-weight: 700;
             letter-spacing: 0.8px;
             text-transform: uppercase;
-            box-shadow: 0 0 14px rgba(34, 211, 238, 0.18);
+            box-shadow: 0 0 16px rgba(34, 211, 238, 0.22);
         }
 
         .brand-subtitle {
-            color: #cbd5e1;
+            color: #67e8f9;
             font-size: 15px;
-            font-weight: 500;
+            font-weight: 600;
             margin-top: 8px;
             letter-spacing: 0.2px;
         }
 
         .brand-problem-tag {
-            color: #94a3b8;
-            font-size: 12px;
-            margin-top: 6px;
+            color: #c4b5fd;
+            font-size: 12.5px;
+            font-weight: 500;
+            margin-top: 5px;
         }
 
         /* --------------------------------
@@ -255,10 +300,10 @@ def load_css():
         }
 
         /* --------------------------------
-           BUTTONS
+           MAIN AREA BUTTONS
         -------------------------------- */
 
-        .stButton > button,
+        .stMainBlockContainer .stButton > button,
         .stFormSubmitButton > button,
         .stDownloadButton > button {
             min-height: 42px;
@@ -272,7 +317,7 @@ def load_css():
             transition: all 0.18s ease;
         }
 
-        .stButton > button:hover,
+        .stMainBlockContainer .stButton > button:hover,
         .stFormSubmitButton > button:hover,
         .stDownloadButton > button:hover {
             transform: translateY(-2px);
@@ -280,18 +325,6 @@ def load_css():
             box-shadow:
                 0 10px 24px rgba(34, 211, 238, 0.26),
                 0 0 14px rgba(168, 85, 247, 0.22);
-        }
-
-        .stButton > button:active,
-        .stFormSubmitButton > button:active,
-        .stDownloadButton > button:active {
-            transform: translateY(1px);
-        }
-
-        .stButton > button:focus-visible,
-        .stFormSubmitButton > button:focus-visible {
-            outline: 2px solid #22d3ee;
-            outline-offset: 2px;
         }
 
         /* --------------------------------
@@ -355,6 +388,7 @@ def load_css():
 
         @media (max-width: 768px) {
             .block-container {
+                padding-top: 3.5rem !important;
                 padding-left: 0.9rem;
                 padding-right: 0.9rem;
             }
