@@ -23,22 +23,41 @@ from sqlalchemy.orm import (
     relationship,
 )
 
-from config import DATABASE_URL, ISSUE_CATEGORIES
+import logging
+from config import BASE_DIR, DATABASE_URL, ISSUE_CATEGORIES
+
+_db_logger = logging.getLogger(__name__)
+SQLITE_FALLBACK_URL = f"sqlite:///{(BASE_DIR / 'civicconnect.db').as_posix()}"
 
 
 # --------------------------------------------------
-# 1. DATABASE ENGINE
+# 1. DATABASE ENGINE (BUILT-IN PYTHON SQLITE FALLBACK)
 # --------------------------------------------------
 
-connect_args = {}
-if DATABASE_URL.startswith("sqlite"):
-    connect_args = {"check_same_thread": False}
+def _build_engine():
+    target_url = DATABASE_URL or SQLITE_FALLBACK_URL
+    if not target_url.startswith("sqlite"):
+        candidate = None
+        try:
+            candidate = create_engine(target_url, pool_pre_ping=True)
+            with candidate.connect():
+                pass
+            return candidate
+        except Exception as exc:
+            _db_logger.warning(
+                "External DB unavailable (%s); using built-in Python SQLite.", exc
+            )
+            if candidate is not None:
+                candidate.dispose()
 
-engine = create_engine(
-    DATABASE_URL,
-    connect_args=connect_args,
-    pool_pre_ping=True,
-)
+    return create_engine(
+        SQLITE_FALLBACK_URL,
+        connect_args={"check_same_thread": False},
+        pool_pre_ping=True,
+    )
+
+
+engine = _build_engine()
 
 
 # --------------------------------------------------
