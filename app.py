@@ -50,8 +50,16 @@ load_dotenv()
 load_css()
 
 # Initialize database, seed categories, and ensure admin if configured.
-init_db()
-ensure_admin()
+try:
+    init_db()
+    ensure_admin()
+except Exception as db_exc:
+    st.error(
+        "Database connection failed. Please verify DATABASE_URL in your .env or Streamlit Secrets. "
+        "If using Supabase on Streamlit Cloud, use the Session Pooler URI (pooler.supabase.com) "
+        "and ensure your password has no unencoded special characters."
+    )
+    st.stop()
 
 # --------------------------------------------------
 # NAVIGATION CONFIGURATION

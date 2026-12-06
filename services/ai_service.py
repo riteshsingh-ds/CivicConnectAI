@@ -11,8 +11,12 @@ import logging
 import re
 from typing import Any
 
-from google import genai
-from google.genai import types
+try:
+    from google import genai
+    from google.genai import types
+except ImportError:
+    genai = None
+    types = None
 
 from config import (
     GEMINI_API_KEY,
@@ -30,6 +34,11 @@ class AIServiceError(Exception):
 
 def _get_gemini_client():
     """Create a Gemini client using the configured API key."""
+    if genai is None or types is None:
+        raise AIServiceError(
+            "The google-genai package is not installed. Run: pip install -r requirements.txt"
+        )
+
     if not GEMINI_API_KEY:
         raise AIServiceError(
             "Gemini API key is missing. Configure GEMINI_API_KEY."
